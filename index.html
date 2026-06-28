@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>found_laptop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="boot" class="screen active">
+    <div class="boot-text">
+      <p>&gt; BIOS v2.4.1 .................. OK</p>
+      <p>&gt; Memory check ................ OK</p>
+      <p>&gt; Storage mount ............... OK</p>
+      <p>&gt; Network adapters ............ OFFLINE</p>
+      <br />
+      <p>&gt; <span class="hi">LOST &amp; FOUND INTAKE SYSTEM — CENTRAL STATION</span></p>
+      <br />
+      <p>&gt; Item: Laptop, make unknown, no serial tag</p>
+      <p>&gt; Location found: Locker bay B, unit 14-C</p>
+      <p>&gt; Logged by: Officer M. Reyes</p>
+      <p>&gt; Time: 03:47 AM</p>
+      <br />
+      <p>&gt; Owner data detected on drive.</p>
+      <p>&gt; Identity verification required before release.</p>
+      <p>&gt; This terminal session is being recorded.</p>
+      <br />
+      <p class="blink">[PRESS ANY KEY TO CONTINUE]</p>
+    </div>
+  </div>
+
+  <div id="lockscreen" class="screen wallpaper">
+    <div class="lock-panel">
+      <p class="panel-label">IDENTITY VERIFICATION</p>
+      <input type="password" id="pw" placeholder="enter password" autocomplete="off" />
+      <button id="unlock-btn">UNLOCK SYSTEM</button>
+      <a href="#" id="hint-link">hint</a>
+    </div>
+  </div>
+
+  <div id="desktop" class="screen wallpaper">
+    <div class="icon-grid">
+      <div class="app-icon" data-app="Files">
+        <img class="icon-img" src="assets/icon-files.png" alt="Files" />
+        <span>Files</span>
+      </div>
+      <div class="app-icon" data-app="Mail">
+        <img class="icon-img" src="assets/icon-mail.png" alt="Mail" />
+        <span>Mail</span>
+      </div>
+      <div class="app-icon" data-app="Browser">
+        <img class="icon-img" src="assets/icon-browser.png" alt="Browser" />
+        <span>Browser</span>
+      </div>
+      <div class="app-icon" data-app="Text Editor">
+        <img class="icon-img" src="assets/icon-editor.png" alt="Text Editor" />
+        <span>Text Editor</span>
+      </div>
+      <div class="app-icon" data-app="Case Notes">
+        <img class="icon-img" src="assets/icon-notes.png" alt="Case Notes" />
+        <span>Case Notes</span>
+      </div>
+      <div class="app-icon" data-app="Terminal">
+        <img class="icon-img" src="assets/icon-terminal.png" alt="Terminal" />
+        <span>Terminal</span>
+      </div>
+    </div>
+
+    <div class="taskbar">
+      <button class="start-btn">START</button>
+      <span id="clock"></span>
+    </div>
+
+    <div id="app-window" class="app-window hidden">
+      <div class="window-bar">
+        <span id="win-title">App</span>
+        <button id="win-close">✕</button>
+      </div>
+      <div class="window-body">
+        <p>coming soon</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

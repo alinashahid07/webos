@@ -1,0 +1,263 @@
+:root {
+  --teal: #00fff7;
+  --magenta: #ff00aa;
+  --bg: #03060f;
+  --panel: #080f1f;
+  --panel2: #0b1628;
+  --text: #a8c4d8;
+  --dim: #334a60;
+  --font: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+}
+
+.screen.active { display: flex; }
+
+.wallpaper {
+  background: url('assets/wallpaper.png') center / cover no-repeat;
+}
+
+/* boot */
+#boot {
+  background: #000;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.boot-text { max-width: 680px; width: 100%; }
+
+.boot-text p {
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: var(--teal);
+}
+
+.boot-text .hi { color: #fff; }
+
+.blink { animation: blink 1.1s step-end infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* lockscreen */
+#lockscreen {
+  align-items: center;
+  justify-content: center;
+}
+
+#lockscreen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 5, 14, 0.6);
+}
+
+.lock-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(8, 15, 31, 0.88);
+  border: 1px solid var(--teal);
+  padding: 2.5rem 3rem;
+  min-width: 320px;
+}
+
+.panel-label {
+  font-size: 0.7rem;
+  color: var(--teal);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+}
+
+#pw {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--dim);
+  border-bottom-color: var(--teal);
+  color: var(--teal);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  padding: 0.5rem 0.8rem;
+  width: 100%;
+  outline: none;
+  text-align: center;
+  letter-spacing: 0.2em;
+  transition: border-color 0.15s;
+}
+
+#pw:focus { border-color: var(--teal); }
+#pw::placeholder { color: var(--dim); letter-spacing: 0.05em; }
+
+#unlock-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--magenta);
+  color: var(--magenta);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#unlock-btn:hover { background: rgba(255, 0, 170, 0.1); }
+
+#hint-link {
+  font-size: 0.72rem;
+  color: var(--dim);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+}
+
+#hint-link:hover { color: var(--teal); }
+
+/* desktop */
+#desktop { flex-direction: column; }
+
+#desktop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 5, 14, 0.5);
+  pointer-events: none;
+}
+
+.icon-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.8rem 1rem;
+  width: 90px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.app-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.icon-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  transition: transform 0.1s, opacity 0.1s;
+}
+
+.app-icon span {
+  font-size: 0.58rem;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.app-icon:hover .icon-img {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+/* taskbar */
+.taskbar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 42px;
+  background: rgba(3, 6, 15, 0.82);
+  border-top: 1px solid var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.2rem;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+.start-btn {
+  background: transparent;
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  font-family: var(--font);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  padding: 0.3rem 1rem;
+  cursor: pointer;
+}
+
+#clock {
+  font-size: 0.82rem;
+  color: var(--teal);
+  letter-spacing: 0.08em;
+}
+
+/* app window */
+.app-window {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  background: rgba(8, 15, 31, 0.95);
+  border: 1px solid var(--teal);
+  z-index: 50;
+}
+
+.app-window.hidden { display: none; }
+
+.window-bar {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.9rem;
+}
+
+.window-bar span {
+  font-size: 0.75rem;
+  color: var(--teal);
+  letter-spacing: 0.12em;
+}
+
+#win-close {
+  background: none;
+  border: none;
+  color: var(--magenta);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0 0.2rem;
+  line-height: 1;
+}
+
+.window-body {
+  padding: 3rem 2rem;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.window-body p {
+  color: var(--dim);
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+}
